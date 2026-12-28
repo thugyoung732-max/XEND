@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: BRAND_THEME_COLOR,
     icons: [
       { src: "/xend-icon.jpg", sizes: "192x192", type: "image/jpeg", purpose: "any" },
-      { src: "/xend-icon.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any maskable" },
+      { src: "/xend-icon.jpg", sizes: "512x512", type: "image/jpeg", purpose: "maskable" },
     ],
   };
 }
