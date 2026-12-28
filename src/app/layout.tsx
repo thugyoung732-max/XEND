@@ -37,10 +37,6 @@ function appOrigin(): string {
   const explicit = process.env.SITE_URL?.trim();
   if (explicit) return explicit;
 
-  // The hosting platform states where this deployment is served from.
-  const platformUrl = process.env.IQX_PREVIEW_URL_WEB?.trim();
-  if (platformUrl) return platformUrl;
-
   const deploymentHost = process.env.VERCEL_URL?.trim();
   if (deploymentHost) return `https://${deploymentHost}`;
 
