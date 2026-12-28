@@ -508,6 +508,9 @@ function AccountFeeEditor({
   const router = useRouter();
   const [amount, setAmount] = useState(accountFee ? centsToInput(accountFee.feeCents) : "0.00");
   const [reason, setReason] = useState(accountFee?.feeReason ?? "");
+  const [paymentOverride, setPaymentOverride] = useState(accountFee?.paymentOverride ?? false);
+  const [paymentEnabled, setPaymentEnabled] = useState(accountFee?.paymentEnabled ?? false);
+  const [paymentUrl, setPaymentUrl] = useState(accountFee?.paymentUrl ?? "");
   const [applyTo, setApplyTo] = useState<FeeApplyScope>("FUTURE");
   const [busy, setBusy] = useState<"save" | "remove" | null>(null);
 
@@ -522,6 +525,9 @@ function AccountFeeEditor({
     !baseline ||
     feeCents !== baseline.feeCents ||
     reason.trim() !== baseline.reason.trim() ||
+    paymentOverride !== (accountFee?.paymentOverride ?? false) ||
+    paymentEnabled !== (accountFee?.paymentEnabled ?? false) ||
+    paymentUrl.trim() !== (accountFee?.paymentUrl ?? "") ||
     applyTo !== "FUTURE";
 
   async function save() {
@@ -540,6 +546,9 @@ function AccountFeeEditor({
       feeCents,
       feeReason: reason,
       applyTo,
+      paymentOverride,
+      paymentEnabled,
+      paymentUrl,
     });
     setBusy(null);
 
@@ -601,6 +610,21 @@ function AccountFeeEditor({
             shown to the customer with the request
           </span>
         </label>
+      </div>
+
+      <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">Pay Now · account override</p>
+        <label className="mt-3 flex items-center gap-3 text-sm text-white/75">
+          <input type="checkbox" checked={paymentOverride} onChange={(event) => setPaymentOverride(event.target.checked)} className="h-4 w-4 accent-[#f4c400]" /> Override the global Pay Now setting for this account
+        </label>
+        {paymentOverride ? (
+          <>
+            <input type="url" value={paymentUrl} onChange={(event) => setPaymentUrl(event.target.value.slice(0, 2000))} placeholder="https://payment-provider.example/checkout" className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-fm-lime/50" />
+            <label className="mt-3 flex items-center gap-3 text-sm text-white/75">
+              <input type="checkbox" checked={paymentEnabled} onChange={(event) => setPaymentEnabled(event.target.checked)} className="h-4 w-4 accent-[#f4c400]" /> Enable Pay Now for this account
+            </label>
+          </>
+        ) : <p className="mt-2 text-xs text-white/40">This account follows the global Pay Now settings.</p>}
       </div>
 
       <div className="mt-5">
