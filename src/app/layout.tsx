@@ -3,6 +3,7 @@ import React from 'react';
 import type { Metadata, Viewport } from "next";
 
 import { ChatWidget } from "@/components/fairmoney/chat-widget";
+import { AppExperience } from "@/components/fairmoney/app-experience";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import {
@@ -130,7 +131,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <AppExperience>{children}</AppExperience>
           <ChatWidget config={chatConfig} accentColor={chatAccent} />
           <Toaster position="top-center" richColors closeButton />
         </ThemeProvider>
