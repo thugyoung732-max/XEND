@@ -6,7 +6,7 @@ import { WithdrawForm } from "@/components/fairmoney/withdraw-form";
 import { requireUser } from "@/lib/auth";
 import { getPublicWithdrawalFee } from "@/lib/withdrawal-fee";
 
-export const metadata = { title: "Withdraw — Pay-Safe" };
+export const metadata = { title: "Withdraw — XEND" };
 
 export default async function WithdrawPage() {
   const user = await requireUser();
