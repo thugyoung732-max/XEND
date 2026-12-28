@@ -1,0 +1,44 @@
+name: Import PAYSAFE foundation into XEND
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-paysafe-foundation
+  cancel-in-progress: false
+
+jobs:
+  copy-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out XEND
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Copy PAYSAFE source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/thugyoung732-max/paysafe.git "$RUNNER_TEMP/paysafe"
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github/workflows/import-paysafe.yml' \
+            "$RUNNER_TEMP/paysafe/" ./
+
+      - name: Commit imported application
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import PAYSAFE application foundation into XEND"
+            git push origin HEAD:main
+          else
+            echo "No source changes to import."
+          fi
