@@ -59,6 +59,8 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(origin),
     applicationName: APP_NAME,
+    appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: APP_NAME },
+    formatDetection: { telephone: false },
     title: TAGLINE,
     description: DESCRIPTION,
     manifest: "/manifest.webmanifest",
