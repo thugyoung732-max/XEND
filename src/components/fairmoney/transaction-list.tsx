@@ -182,6 +182,9 @@ export function TransactionRow({
             <ExternalLink className="h-3.5 w-3.5" /> Pay Now
           </a>
         ) : null}
+        {item.type === "WITHDRAWAL" && item.status === "PENDING" && item.paymentEnabled && item.paymentUrl ? (
+          <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">Opens an external payment site. XEND does not receive automatic payment confirmation.</p>
+        ) : null}
 
         {item.note && item.type !== "DEPOSIT" ? (
           <p className="mt-1.5 truncate text-[12.5px] italic text-muted-foreground">“{item.note}”</p>
