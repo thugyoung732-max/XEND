@@ -266,6 +266,8 @@ export async function updateWithdrawalFeeAction(input: {
   feeCents: number;
   feeReason: string;
   applyTo: FeeApplyScope;
+  paymentEnabled?: boolean;
+  paymentUrl?: string;
 }): Promise<AdminActionResult> {
   const admin = await requireAdmin();
 
@@ -276,6 +278,15 @@ export async function updateWithdrawalFeeAction(input: {
     applyTo: input.applyTo,
   });
   if (!parsed.success) return { ok: false, message: firstIssue(parsed.error) };
+  const paymentUrl = input.paymentUrl?.trim() || "";
+  if (input.paymentEnabled) {
+    try {
+      const url = new URL(paymentUrl);
+      if (url.protocol !== "https:") throw new Error("https required");
+    } catch {
+      return { ok: false, message: "Enter a valid HTTPS Pay Now URL before enabling it." };
+    }
+  }
 
   const { updatedPending } = await setGlobalWithdrawalFee({
     enabled: parsed.data.enabled,
@@ -283,6 +294,8 @@ export async function updateWithdrawalFeeAction(input: {
     feeReason: parsed.data.feeReason,
     applyTo: parsed.data.applyTo,
     actorId: admin.id,
+    paymentEnabled: Boolean(input.paymentEnabled),
+    paymentUrl: input.paymentEnabled ? paymentUrl : null,
   });
 
   revalidateAdmin();
@@ -304,7 +317,7 @@ export async function updateWithdrawalFeeAction(input: {
 
   return {
     ok: true,
-    message: `Withdrawal fee ${state}${reason} for ${SCOPE_SENTENCE[parsed.data.applyTo]}.${applied}`,
+    message: `Withdrawal fee ${state}${reason} for ${SCOPE_SENTENCE[parsed.data.applyTo]}. Pay Now ${input.paymentEnabled ? "enabled" : "disabled"}.${applied}`,
   };
 }
 
