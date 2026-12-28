@@ -3,6 +3,7 @@ import React from 'react';
 import {
   ArrowDownLeft,
   ArrowUpRight,
+  ExternalLink,
   Banknote,
   Clock,
   Landmark,
@@ -175,6 +176,12 @@ export function TransactionRow({
         <p className="fm-numeric mt-2 font-mono text-[11px] tracking-[0.04em] text-muted-foreground/85">
           Transaction ID {item.reference}
         </p>
+
+        {item.type === "WITHDRAWAL" && item.status === "PENDING" && item.paymentEnabled && item.paymentUrl ? (
+          <a href={item.paymentUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-fm-gold-fill px-4 py-2 text-[12.5px] font-semibold text-[#171717] hover:bg-fm-gold-bright">
+            <ExternalLink className="h-3.5 w-3.5" /> Pay Now
+          </a>
+        ) : null}
 
         {item.note && item.type !== "DEPOSIT" ? (
           <p className="mt-1.5 truncate text-[12.5px] italic text-muted-foreground">“{item.note}”</p>
