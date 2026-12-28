@@ -8,8 +8,8 @@ import { cache } from "react";
 
 import { prisma } from "@/lib/prisma";
 
-const COOKIE_NAME = "fairmoney_session";
-const ISSUER = "fairmoney-sandbox";
+const COOKIE_NAME = "xend_session";
+const ISSUER = "xend-wallet";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // 30 days of sandbox session
 
 const DEVELOPMENT_SECRET = "fairmoney-development-session-secret-not-for-production";
@@ -32,7 +32,7 @@ export function getSessionSecretKey(): Uint8Array {
   if (!warnedAboutSecret) {
     warnedAboutSecret = true;
     console.warn(
-      "[fairmoney] AUTH_SECRET is empty in this process — falling back to the development session secret.",
+      "[xend] AUTH_SECRET is empty in this process — falling back to the development session secret.",
     );
   }
   return new TextEncoder().encode(DEVELOPMENT_SECRET);
