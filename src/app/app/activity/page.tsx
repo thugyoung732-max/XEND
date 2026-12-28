@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/auth";
 import { formatUSD } from "@/lib/money";
 import { getActivity, getWalletSummary, type ActivityFilter } from "@/lib/queries";
 
-export const metadata = { title: "Activity — Pay-Safe" };
+export const metadata = { title: "Activity — XEND" };
 
 /** Ledger filters offered above the list. */
 const FILTERS: Array<{ id: ActivityFilter; label: string }> = [
