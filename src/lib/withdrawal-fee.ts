@@ -172,7 +172,7 @@ export async function setGlobalWithdrawalFee(params: {
 
     let updatedPending = 0;
     if (applyTo === "PENDING" || applyTo === "BOTH") {
-      const overrides = await tx.withdrawalAccountFee.findMany({ select: { userId: true } });
+      const overrides = await tx.withdrawalAccountFee.findMany({ where: { paymentOverride: true }, select: { userId: true } });
       const overrideIds = new Set(overrides.map((row) => row.userId));
 
       const pending = await tx.transaction.findMany({
