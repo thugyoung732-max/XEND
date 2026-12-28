@@ -75,11 +75,10 @@ async function brandFonts(): Promise<BrandFont[] | undefined> {
   return cachedFonts ?? undefined;
 }
 
-const PROOF_POINTS = ["Send to any @handle", "Deposit codes", "Payouts with a flat fee"];
+const PROOF_POINTS = ["Admin-reviewed wallet actions", "Deposit codes", "Payout requests"];
 
 /**
- * The monogram as markup: the same two-tone ring and P/S pairing as the app,
- * drawn with divs because the OG renderer only understands positioned boxes.
+ * The XEND mark is drawn with divs because the OG renderer only understands positioned boxes.
  */
 function OgMonogram() {
   return (
@@ -95,14 +94,14 @@ function OgMonogram() {
         background: "#fffdf5",
       }}
     >
-      <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: LOGO_BLUE, marginRight: -2 }}>P</div>
-      <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: LOGO_GOLD }}>S</div>
+      <div style={{ display: "flex", fontSize: 52, fontWeight: 800, color: LOGO_BLUE, letterSpacing: -5 }}>X</div>
+      <div style={{ display: "flex", fontSize: 32, fontWeight: 800, color: LOGO_GOLD, marginLeft: -7 }}>›</div>
     </div>
   );
 }
 
 /**
- * The card shown when a Pay-Safe link is shared, served from its own route
+ * The card shown when a XEND link is shared, served from its own route
  * (rather than the metadata file convention) so the absolute URL in the page
  * head is fully under our control.
  */
@@ -147,7 +146,7 @@ export async function ogImageResponse(): Promise<ImageResponse> {
               color: "#faf7ec",
             }}
           >
-            Pay-Safe
+            {APP_NAME}
           </div>
         </div>
 
@@ -167,7 +166,7 @@ export async function ogImageResponse(): Promise<ImageResponse> {
               color: "#fbf8ef",
             }}
           >
-            Money that moves the moment you do.
+            A clearer view of every wallet movement.
           </div>
           <div
             style={{
@@ -180,8 +179,8 @@ export async function ogImageResponse(): Promise<ImageResponse> {
               color: "#b8b0a0",
             }}
           >
-            Send to any @handle, add funds with a deposit code, and see every payout and movement
-            recorded in one ledger.
+            Manage your wallet balance, use admin-issued deposit codes, request payouts and review
+            account activity in one place.
           </div>
         </div>
 
