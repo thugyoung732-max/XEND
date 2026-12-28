@@ -88,13 +88,13 @@ export function AppExperience({ children }: { children: React.ReactNode }) {
       {showSplash ? (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-[#111820] text-white">
           <div className="flex flex-col items-center">
-            <BrandGlyph className="h-24 w-24 rounded-[28px] shadow-[0_0_70px_rgba(244,196,0,0.18)]" />
+            <BrandGlyph className="h-24 w-24 animate-[xend-mark_1.5s_ease-in-out_infinite] rounded-[28px] shadow-[0_0_70px_rgba(244,196,0,0.18)]" />
             <p className="mt-5 font-display text-2xl font-bold tracking-[0.22em]">XEND</p>
             <div className="mt-7 h-1 w-32 overflow-hidden rounded-full bg-white/15">
               <div className="h-full w-1/2 animate-[xend-loading_1.1s_ease-in-out_infinite] rounded-full bg-[#f4c400]" />
             </div>
           </div>
-          <style jsx>{`@keyframes xend-loading { 0% { transform: translateX(-110%); } 100% { transform: translateX(210%); } }`}</style>
+          <style jsx>{`@keyframes xend-loading { 0% { transform: translateX(-110%); } 100% { transform: translateX(210%); } } @keyframes xend-mark { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.045) rotate(-2deg); } }`}</style>
         </div>
       ) : null}
     </>
