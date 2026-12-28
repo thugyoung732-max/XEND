@@ -506,8 +506,9 @@ function AccountFeeEditor({
   accountFee: AccountWithdrawalFeeView | null;
 }) {
   const router = useRouter();
-  const [amount, setAmount] = useState(accountFee ? centsToInput(accountFee.feeCents) : "0.00");
-  const [reason, setReason] = useState(accountFee?.feeReason ?? "");
+  const [feeOverride, setFeeOverride] = useState(accountFee?.isCustom ?? false);
+  const [amount, setAmount] = useState(accountFee?.isCustom ? centsToInput(accountFee.feeCents) : "0.00");
+  const [reason, setReason] = useState(accountFee?.isCustom ? accountFee.feeReason : "");
   const [paymentOverride, setPaymentOverride] = useState(accountFee?.paymentOverride ?? false);
   const [paymentEnabled, setPaymentEnabled] = useState(accountFee?.paymentEnabled ?? false);
   const [paymentUrl, setPaymentUrl] = useState(accountFee?.paymentUrl ?? "");
@@ -515,16 +516,17 @@ function AccountFeeEditor({
   const [busy, setBusy] = useState<"save" | "remove" | null>(null);
 
   const feeCents = parseFeeToCents(amount);
-  const reasonTooShort = (feeCents ?? 0) > 0 && reason.trim().length < 3;
+  const reasonTooShort = feeOverride && (feeCents ?? 0) > 0 && reason.trim().length < 3;
   const valid = feeCents !== null && !reasonTooShort && busy === null;
 
   const baseline = accountFee
-    ? { feeCents: accountFee.feeCents, reason: accountFee.feeReason }
+    ? { feeCents: accountFee.customFeeCents ?? 0, reason: accountFee.isCustom ? accountFee.feeReason : "", feeOverride: accountFee.isCustom }
     : null;
   const dirty =
     !baseline ||
     feeCents !== baseline.feeCents ||
     reason.trim() !== baseline.reason.trim() ||
+    feeOverride !== baseline.feeOverride ||
     paymentOverride !== (accountFee?.paymentOverride ?? false) ||
     paymentEnabled !== (accountFee?.paymentEnabled ?? false) ||
     paymentUrl.trim() !== (accountFee?.paymentUrl ?? "") ||
@@ -546,6 +548,7 @@ function AccountFeeEditor({
       feeCents,
       feeReason: reason,
       applyTo,
+      feeOverride,
       paymentOverride,
       paymentEnabled,
       paymentUrl,
@@ -577,6 +580,12 @@ function AccountFeeEditor({
 
   return (
     <div>
+      <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+        <label className="flex items-center gap-3 text-sm text-white/75">
+          <input type="checkbox" checked={feeOverride} onChange={(event) => setFeeOverride(event.target.checked)} className="h-4 w-4 accent-[#f4c400]" /> Override the global withdrawal fee for this account
+        </label>
+        {!feeOverride ? <p className="mt-2 text-xs text-white/40">This account uses the global fee setting.</p> : null}
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
@@ -589,7 +598,8 @@ function AccountFeeEditor({
               setAmount(event.target.value.replace(/[^\d.]/g, "").slice(0, 12))
             }
             placeholder="500.00"
-            className="fm-numeric mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-fm-lime/50"
+            disabled={!feeOverride}
+            className="fm-numeric mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-fm-lime/50 disabled:opacity-40"
           />
           <span className="mt-1.5 block font-mono text-[10.5px] text-white/35">
             {feeCents === null ? "Enter an amount" : `= ${feeCents.toLocaleString("en-US")} cents`}
@@ -604,7 +614,8 @@ function AccountFeeEditor({
             value={reason}
             onChange={(event) => setReason(event.target.value.slice(0, 120))}
             placeholder="Withdrawal processing fee"
-            className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-fm-lime/50"
+            disabled={!feeOverride}
+            className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-fm-lime/50 disabled:opacity-40"
           />
           <span className="mt-1.5 block font-mono text-[10.5px] text-white/35">
             shown to the customer with the request
