@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/fairmoney/auth-form";
 import { getCurrentUser } from "@/lib/auth";
 
-export const metadata = { title: "Create your account — Pay-Safe" };
+export const metadata = { title: "Create your account — XEND" };
 
 export default async function SignUpPage() {
   const user = await getCurrentUser();
@@ -19,7 +19,7 @@ export default async function SignUpPage() {
       </h1>
       <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
         Your handle is the address people use to send you money, so pick one you like — it stays
-        yours and is unique on Pay-Safe.
+        yours and is unique on XEND.
       </p>
 
       <div className="mt-7">
