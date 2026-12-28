@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/fairmoney/auth-form";
 import { getCurrentUser } from "@/lib/auth";
 
-export const metadata = { title: "Sign in — Pay-Safe" };
+export const metadata = { title: "Sign in — XEND" };
 
 export default async function LoginPage() {
   const user = await getCurrentUser();
