@@ -18,8 +18,8 @@ export default async function SignUpPage() {
         Claim your @handle
       </h1>
       <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-        Your handle is the address people use to send you money, so pick one you like — it stays
-        yours and is unique on XEND.
+        Choose a unique handle for your XEND profile. You can use it to identify your account
+        across wallet activity and support requests.
       </p>
 
       <div className="mt-7">
