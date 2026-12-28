@@ -2,11 +2,11 @@
 
 @plugin "tailwindcss-animate";
 
-/* Pay-Safe design system: one gold accent, warm paper surface, ink type. */
+/* XEND design system: one gold accent, warm paper surface, ink type. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Pay-Safe palette — warm paper surface, gold as the single brand accent and
+  /* XEND palette — warm paper surface, gold as the single brand accent and
      near-black ink for type and contrast panels.
      Gold is applied at full strength where it FILLS something (buttons, active
      pills, highlights), and in a deeper read-safe step (#8a6400) where it is
