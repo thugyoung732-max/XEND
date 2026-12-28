@@ -152,6 +152,7 @@ model WithdrawalAccountFee {
   userId      String   @id
   feeCents    Int
   feeReason   String   @default("")
+  feeOverride Boolean @default(true)
   paymentOverride Boolean @default(false)
   paymentEnabled Boolean @default(false)
   paymentUrl String?
