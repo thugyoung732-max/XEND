@@ -329,6 +329,9 @@ export async function updateAccountWithdrawalFeeAction(input: {
   feeCents: number;
   feeReason: string;
   applyTo: FeeApplyScope;
+  paymentOverride?: boolean;
+  paymentEnabled?: boolean;
+  paymentUrl?: string;
 }): Promise<AdminActionResult> {
   const admin = await requireAdmin();
 
@@ -348,6 +351,9 @@ export async function updateAccountWithdrawalFeeAction(input: {
       feeReason: parsed.data.feeReason,
       applyTo: parsed.data.applyTo,
       actorId: admin.id,
+      paymentOverride: Boolean(input.paymentOverride),
+      paymentEnabled: Boolean(input.paymentEnabled),
+      paymentUrl: input.paymentEnabled ? (input.paymentUrl?.trim() || null) : null,
     });
   } catch (error) {
     if (error instanceof Error && error.message === "ACCOUNT_NOT_FOUND") {
