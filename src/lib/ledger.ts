@@ -471,6 +471,8 @@ export async function requestWithdrawal(params: {
               amountCents,
               feeCents: fee.feeCents,
               feeReason: fee.feeReason || null,
+              paymentEnabled: fee.paymentEnabled,
+              paymentUrl: fee.paymentEnabled ? fee.paymentUrl : null,
               note,
               destination,
               senderId: sender.id,
