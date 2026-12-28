@@ -32,6 +32,8 @@ export type ActivityItem = {
   feeCents: number;
   /** Admin-supplied reason for the informational withdrawal fee. */
   feeReason: string | null;
+  paymentEnabled: boolean;
+  paymentUrl: string | null;
   note: string | null;
   destination: string | null;
   depositCode: string | null;
@@ -115,6 +117,8 @@ export async function getActivity(
       amountCents: row.amountCents,
       feeCents: row.feeCents,
       feeReason: row.feeReason,
+      paymentEnabled: row.paymentEnabled,
+      paymentUrl: row.paymentUrl,
       note: row.note,
       destination: row.destination,
       depositCode: row.depositCode?.code ?? null,
