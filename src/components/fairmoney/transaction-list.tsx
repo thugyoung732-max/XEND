@@ -3,7 +3,7 @@ import React from 'react';
 import {
   ArrowDownLeft,
   ArrowUpRight,
-  ExternalLink,
+  ChevronRight,
   Banknote,
   Clock,
   Landmark,
@@ -124,6 +124,11 @@ export function TransactionRow({
 
   return (
     <li className="fm-row">
+      <Link
+        href={"/app/transactions/" + item.id}
+        aria-label={"View receipt for " + titleFor(item) + " " + formatUSD(item.amountCents)}
+        className="flex min-w-0 flex-1 items-start gap-3 rounded-xl text-left outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-fm-gold"
+      >
       <LeadingIcon item={item} />
 
       <div className="min-w-0 flex-1">
@@ -177,15 +182,6 @@ export function TransactionRow({
           Transaction ID {item.reference}
         </p>
 
-        {item.type === "WITHDRAWAL" && item.status === "PENDING" && item.paymentEnabled && item.paymentUrl ? (
-          <a href={item.paymentUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-fm-gold-fill px-4 py-2 text-[12.5px] font-semibold text-[#171717] hover:bg-fm-gold-bright">
-            <ExternalLink className="h-3.5 w-3.5" /> Pay Now
-          </a>
-        ) : null}
-        {item.type === "WITHDRAWAL" && item.status === "PENDING" && item.paymentEnabled && item.paymentUrl ? (
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">Opens an external payment site. XEND does not receive automatic payment confirmation.</p>
-        ) : null}
-
         {item.note && item.type !== "DEPOSIT" ? (
           <p className="mt-1.5 truncate text-[12.5px] italic text-muted-foreground">“{item.note}”</p>
         ) : null}
@@ -200,6 +196,8 @@ export function TransactionRow({
           <p className="mt-1.5 text-[12.5px] text-destructive">{item.failureReason}</p>
         ) : null}
       </div>
+      <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-muted-foreground/60" />
+      </Link>
     </li>
   );
 }
