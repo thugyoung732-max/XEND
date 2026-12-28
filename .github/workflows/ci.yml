@@ -27,7 +27,7 @@ jobs:
             git commit -m "Sync XEND npm lockfile"
             git push
           fi
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - name: Validate Prisma schema
         run: npx prisma validate
         env:
