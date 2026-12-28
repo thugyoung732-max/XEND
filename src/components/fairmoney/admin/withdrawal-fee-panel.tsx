@@ -265,7 +265,7 @@ function GlobalFeeCard({ settings }: { settings: WithdrawalFeeSettingsView }) {
               <input type="checkbox" checked={paymentEnabled} onChange={(event) => setPaymentEnabled(event.target.checked)} className="h-4 w-4 accent-[#f4c400]" />
               Enable Pay Now for new and applicable pending withdrawals
             </label>
-            <p className="mt-2 text-[11px] leading-relaxed text-white/40">Only HTTPS links are accepted. This opens an external site; XEND does not automatically verify payment completion.</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-white/40">Use the complete HTTPS checkout URL. Future applies the link only to new withdrawal requests; choose Pending or Both to update requests already waiting for review. The Pay Now button opens this URL in the same tab. XEND does not automatically verify payment completion.</p>
           </div>
 
           <div className="mt-5">
