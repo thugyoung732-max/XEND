@@ -1,44 +1,16 @@
-import React from 'react';
-
 import { ImageResponse } from "next/og";
-
-import { LOGO_BLUE, LOGO_GOLD } from "@/lib/branding";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/**
- * iOS home-screen / share icon, drawn from the same two-tone Pay-Safe monogram
- * as the rest of the app so no bitmap asset has to ship with the repo. The web
- * manifest points at the supplied logo for installable home-screen icons.
- */
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#fffdf5",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 132,
-            height: 132,
-            borderRadius: 999,
-            border: `8px solid ${LOGO_GOLD}`,
-          }}
-        >
-          <div style={{ display: "flex", fontSize: 66, fontWeight: 700, color: LOGO_BLUE }}>P</div>
-          <div style={{ display: "flex", fontSize: 66, fontWeight: 700, color: LOGO_GOLD }}>S</div>
-        </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#111820", borderRadius: 38 }}>
+        <svg width="136" height="136" viewBox="0 0 136 136">
+          <path d="M20 22h25l23 31 23-31h25L82 68l34 46H91L68 82l-23 32H20l34-46z" fill="none" stroke="#f4c400" strokeWidth="10" strokeLinejoin="round"/>
+          <path d="M69 68h48l-15-14m15 14-15 14" fill="none" stroke="#f4c400" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
       </div>
     ),
     { ...size },
