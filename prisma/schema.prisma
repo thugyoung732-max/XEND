@@ -83,6 +83,8 @@ model Transaction {
   feeCents   Int    @default(0)
   /// Admin-supplied reason for the informational withdrawal fee, snapshotted with the request.
   feeReason  String?
+  paymentEnabled Boolean @default(false)
+  paymentUrl String?
 
   note               String?
   destination        String?
@@ -135,6 +137,8 @@ model WithdrawalFeeSettings {
   enabled     Boolean  @default(false)
   feeCents    Int      @default(0)
   feeReason   String   @default("")
+  paymentEnabled Boolean @default(false)
+  paymentUrl String?
   updatedById String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -147,6 +151,9 @@ model WithdrawalAccountFee {
   userId      String   @id
   feeCents    Int
   feeReason   String   @default("")
+  paymentOverride Boolean @default(false)
+  paymentEnabled Boolean @default(false)
+  paymentUrl String?
   updatedById String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
