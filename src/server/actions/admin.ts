@@ -329,6 +329,7 @@ export async function updateAccountWithdrawalFeeAction(input: {
   feeCents: number;
   feeReason: string;
   applyTo: FeeApplyScope;
+  feeOverride?: boolean;
   paymentOverride?: boolean;
   paymentEnabled?: boolean;
   paymentUrl?: string;
@@ -360,6 +361,7 @@ export async function updateAccountWithdrawalFeeAction(input: {
       feeReason: parsed.data.feeReason,
       applyTo: parsed.data.applyTo,
       actorId: admin.id,
+      feeOverride: Boolean(input.feeOverride),
       paymentOverride: Boolean(input.paymentOverride),
       paymentEnabled: Boolean(input.paymentEnabled),
       paymentUrl: input.paymentOverride && input.paymentEnabled ? accountPaymentUrl : null,
