@@ -40,7 +40,7 @@ import {
 } from "@/lib/queries";
 import { getAccountWithdrawalFee, getWithdrawalFeeSettings } from "@/lib/withdrawal-fee";
 
-export const metadata = { title: "Operations console — Pay-Safe" };
+export const metadata = { title: "Operations console — XEND" };
 
 const TABS = [
   { id: "overview", label: "Overview" },
@@ -155,7 +155,7 @@ export default async function AdminPage({
         {tab === "ledger" ? <LedgerTab filter={ledgerFilter} query={query} /> : null}
 
         <p className="pb-4 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-white/30">
-          Pay-Safe · operations console · audit every movement
+          XEND · operations console · audit every movement
         </p>
       </main>
     </div>
