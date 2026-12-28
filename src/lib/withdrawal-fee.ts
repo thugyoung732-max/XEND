@@ -239,9 +239,27 @@ export async function setAccountWithdrawalFee(params: {
 
     let updated = 0;
     if (applyTo === "PENDING" || applyTo === "BOTH") {
+      const globalSettings = await tx.withdrawalFeeSettings.findUnique({ where: { id: "default" } });
+      const pendingFeeCents = params.feeOverride
+        ? feeCents
+        : globalSettings?.enabled ? globalSettings.feeCents : 0;
+      const pendingFeeReason = pendingFeeCents > 0
+        ? (params.feeOverride ? effectiveReason : globalSettings?.feeReason ?? "")
+        : "";
+      const pendingPaymentEnabled = params.paymentOverride
+        ? Boolean(params.paymentEnabled)
+        : Boolean(globalSettings?.paymentEnabled);
+      const pendingPaymentUrl = params.paymentOverride
+        ? (params.paymentEnabled ? (params.paymentUrl ?? null) : null)
+        : (globalSettings?.paymentUrl ?? null);
       const result = await tx.transaction.updateMany({
         where: { type: "WITHDRAWAL", status: "PENDING", senderId: userId },
-        data: { feeCents, feeReason: effectiveReason || null, ...(params.paymentOverride ? { paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null } : {}) },
+        data: {
+          feeCents: pendingFeeCents,
+          feeReason: pendingFeeReason || null,
+          paymentEnabled: pendingPaymentEnabled && Boolean(pendingPaymentUrl),
+          paymentUrl: pendingPaymentUrl,
+        },
       });
       updated = result.count;
     }
