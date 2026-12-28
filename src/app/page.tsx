@@ -367,11 +367,11 @@ export default async function LandingPage() {
             <div className="flex flex-wrap items-center justify-between gap-10">
               <div className="max-w-xl">
                 <h2 className="font-display text-[30px] font-semibold leading-tight tracking-[-0.02em] lg:text-[36px]">
-                  Open a wallet, claim your handle, and move your first payment.
+                  Open your wallet and keep every request in view.
                 </h2>
                 <p className="mt-5 text-[13.5px] leading-relaxed text-white/60">
-                  Accounts open at $0.00. Add funds with a deposit code or receive a transfer from
-                  another handle, then send, withdraw and track everything in one place.
+                  Create an account, use admin-issued deposit codes where available, submit payout requests,
+                  and review every status from one place.
                 </p>
               </div>
               <Magnetic strength={0.28}>
@@ -393,7 +393,7 @@ export default async function LandingPage() {
           <div className="flex flex-wrap items-center gap-5">
             <BrandMark />
             <p className="mr-auto font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-              Send · Deposit · Withdraw · Track
+              Wallet · Deposit codes · Withdrawals · Activity
             </p>
             <Link
               href="/login"
@@ -409,8 +409,9 @@ export default async function LandingPage() {
             </Link>
           </div>
           <p className="mt-6 max-w-3xl text-[11.5px] leading-relaxed text-muted-foreground/80">
-            Pay-Safe gives you one account for peer-to-peer transfers, code-funded deposits
-            and payout requests, with a transaction record for every movement.
+            XEND currently maintains an internal wallet ledger. Balances shown in the app are not bank deposits,
+            and payout requests are not proof of a bank transfer. External Pay Now links open a third-party site;
+            XEND does not automatically verify payments made there.
           </p>
         </div>
       </footer>
