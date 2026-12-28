@@ -67,17 +67,16 @@ export default async function LandingPage() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-fm-ink/10 bg-white/70 px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-fm-ink/70">
               <Zap className="h-3.5 w-3.5 text-fm-green" />
-              instant transfers by handle
+              wallet management
             </span>
 
             <h1 className="mt-7 font-display text-[40px] font-semibold leading-[1.04] tracking-[-0.03em] text-fm-ink sm:text-[52px] lg:text-[58px]">
-              Money that moves the moment you decide.
+              A clearer way to manage every wallet movement.
             </h1>
 
             <p className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
-              Send to any <span className="fm-numeric font-medium text-foreground">@handle</span>, add
-              funds with a deposit code, request a payout, and follow every movement in a single
-              ledger. One wallet, no branch queues.
+              Review your balance, use admin-issued deposit codes, submit payout requests, and track
+              account activity in one place.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -107,8 +106,8 @@ export default async function LandingPage() {
         <RevealGroup className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-7 px-5 py-10 lg:grid-cols-4 lg:px-8">
           {[
             { k: "$0.00", v: "to open a wallet" },
-            { k: "Instant", v: "transfers between handles" },
-            { k: "1–2 days", v: "typical payout review" },
+            { k: "Tracked", v: "wallet activity in one ledger" },
+            { k: "Admin-reviewed", v: "payout requests" },
             { k: "Server-side", v: "balance verification on every move" },
           ].map((stat) => (
             <RevealItem key={stat.k}>
@@ -127,7 +126,7 @@ export default async function LandingPage() {
             How it works
           </p>
           <h2 className="mt-4 max-w-2xl font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-fm-ink lg:text-[40px]">
-            Three steps from a handle to a settled payment.
+            Three steps to manage your XEND wallet.
           </h2>
         </Reveal>
 
@@ -136,17 +135,17 @@ export default async function LandingPage() {
             {
               n: "01",
               title: "Claim your handle",
-              body: "Choose an @username — it becomes the address people pay you with, and it stays yours.",
+              body: "Create your account and set up your wallet profile.",
             },
             {
               n: "02",
               title: "Add funds with a code",
-              body: "Deposit codes are issued for your account. Enter the code, we verify it, and the balance updates instantly.",
+              body: "Deposit codes are issued for your account. Enter the code and XEND checks it against the admin-issued record.",
             },
             {
               n: "03",
-              title: "Send, receive, withdraw",
-              body: "Transfers land instantly. Payout requests are reviewed and you can follow every status change in Activity.",
+              title: "Track and request payouts",
+              body: "Payout requests are reviewed by an administrator, and you can follow their status in Activity.",
             },
           ].map((step) => (
             <RevealItem key={step.n}>
@@ -249,7 +248,7 @@ export default async function LandingPage() {
             What&apos;s inside
           </p>
           <h2 className="mt-4 max-w-2xl font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-fm-ink lg:text-[40px]">
-            A complete wallet, down to the last receipt.
+            Your wallet activity, clearly recorded.
           </h2>
         </Reveal>
 
@@ -257,8 +256,8 @@ export default async function LandingPage() {
           {[
             {
               icon: Send,
-              title: "Instant transfers",
-              body: "Pay any handle by searching it, confirming the amount and sending. Both balances update at once.",
+              title: "Wallet activity",
+              body: "Review wallet movements and account activity from a single transaction ledger.",
             },
             {
               icon: Banknote,
