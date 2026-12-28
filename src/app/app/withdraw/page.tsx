@@ -20,9 +20,9 @@ export default async function WithdrawPage() {
           Withdraw to an account
         </h1>
         <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
-          Choose where the money should go, then confirm. Only the amount you ask for is held from
-          your balance while the request is reviewed. Your request details will be available after
-          submission.
+          Submit a payout request for admin review. XEND records the request in its internal ledger;
+          it does not itself send funds to a bank account. Any Pay Now link opens an external site
+          and payment completion is not automatically verified by XEND.
         </p>
       </header>
 
