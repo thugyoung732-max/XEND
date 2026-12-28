@@ -46,7 +46,7 @@ export type AccountWithdrawalFeeView = {
 };
 
 type FeeSettingsLike = { enabled: boolean; feeCents: number; feeReason: string; paymentEnabled: boolean; paymentUrl: string | null } | null;
-type FeeOverrideLike = { feeCents: number; feeReason: string; paymentOverride: boolean; paymentEnabled: boolean; paymentUrl: string | null } | null;
+type FeeOverrideLike = { feeOverride: boolean; feeCents: number; feeReason: string; paymentOverride: boolean; paymentEnabled: boolean; paymentUrl: string | null } | null;
 
 /** The single source of truth for "what fee applies" — shared by reads and writes. */
 export function resolveFeeFrom(
@@ -56,7 +56,7 @@ export function resolveFeeFrom(
   const useAccountPayment = Boolean(override?.paymentOverride);
   const paymentEnabled = useAccountPayment ? Boolean(override?.paymentEnabled) : Boolean(settings?.paymentEnabled);
   const paymentUrl = useAccountPayment ? (override?.paymentUrl ?? null) : (settings?.paymentUrl ?? null);
-  const fee = override
+  const fee = override?.feeOverride
     ? { feeCents: override.feeCents, feeReason: override.feeCents > 0 ? override.feeReason : "" }
     : settings?.enabled
       ? { feeCents: settings.feeCents, feeReason: settings.feeCents > 0 ? settings.feeReason : "" }
@@ -132,8 +132,8 @@ export async function getAccountWithdrawalFee(
   return {
     feeCents: effective.feeCents,
     feeReason: effective.feeReason,
-    isCustom: override !== null,
-    customFeeCents: override?.feeCents ?? null,
+    isCustom: override?.feeOverride ?? false,
+    customFeeCents: override?.feeOverride ? override.feeCents : null,
     defaultFeeCents: settings?.enabled ? settings.feeCents : null,
     pendingCount,
     updatedAt: override?.updatedAt ?? null,
@@ -173,7 +173,7 @@ export async function setGlobalWithdrawalFee(params: {
     let updatedPending = 0;
     if (applyTo === "PENDING" || applyTo === "BOTH") {
       const [feeOverrides, paymentOverrides] = await Promise.all([
-        tx.withdrawalAccountFee.findMany({ select: { userId: true } }),
+        tx.withdrawalAccountFee.findMany({ where: { feeOverride: true }, select: { userId: true } }),
         tx.withdrawalAccountFee.findMany({ where: { paymentOverride: true }, select: { userId: true } }),
       ]);
       const feeOverrideIds = new Set(feeOverrides.map((row) => row.userId));
@@ -215,6 +215,7 @@ export async function setAccountWithdrawalFee(params: {
   feeReason: string;
   applyTo: FeeApplyScope;
   actorId: string;
+  feeOverride?: boolean;
   paymentOverride?: boolean;
   paymentEnabled?: boolean;
   paymentUrl?: string | null;
@@ -232,8 +233,8 @@ export async function setAccountWithdrawalFee(params: {
   const { updatedPending } = await prisma.$transaction(async (tx) => {
     await tx.withdrawalAccountFee.upsert({
       where: { userId },
-      create: { userId, feeCents, feeReason: reason, paymentOverride: Boolean(params.paymentOverride), paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null, updatedById: actorId },
-      update: { feeCents, feeReason: reason, paymentOverride: Boolean(params.paymentOverride), paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null, updatedById: actorId },
+      create: { userId, feeCents, feeReason: reason, feeOverride: Boolean(params.feeOverride), paymentOverride: Boolean(params.paymentOverride), paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null, updatedById: actorId },
+      update: { feeCents, feeReason: reason, feeOverride: Boolean(params.feeOverride), paymentOverride: Boolean(params.paymentOverride), paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null, updatedById: actorId },
     });
 
     let updated = 0;
