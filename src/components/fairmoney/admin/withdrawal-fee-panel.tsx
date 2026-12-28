@@ -96,6 +96,8 @@ function GlobalFeeCard({ settings }: { settings: WithdrawalFeeSettingsView }) {
   const [enabled, setEnabled] = useState(settings.enabled);
   const [amount, setAmount] = useState(centsToInput(settings.feeCents));
   const [reason, setReason] = useState(settings.feeReason);
+  const [paymentEnabled, setPaymentEnabled] = useState(settings.paymentEnabled);
+  const [paymentUrl, setPaymentUrl] = useState(settings.paymentUrl ?? "");
   const [applyTo, setApplyTo] = useState<FeeApplyScope>("FUTURE");
   const [busy, setBusy] = useState(false);
 
@@ -106,6 +108,8 @@ function GlobalFeeCard({ settings }: { settings: WithdrawalFeeSettingsView }) {
     enabled !== settings.enabled ||
     feeCents !== settings.feeCents ||
     reason.trim() !== settings.feeReason.trim() ||
+    paymentEnabled !== settings.paymentEnabled ||
+    paymentUrl.trim() !== (settings.paymentUrl ?? "") ||
     applyTo !== "FUTURE";
 
   async function save() {
@@ -124,6 +128,8 @@ function GlobalFeeCard({ settings }: { settings: WithdrawalFeeSettingsView }) {
       feeCents,
       feeReason: reason,
       applyTo,
+      paymentEnabled,
+      paymentUrl,
     });
     setBusy(false);
 
@@ -244,6 +250,22 @@ function GlobalFeeCard({ settings }: { settings: WithdrawalFeeSettingsView }) {
                 shown to the customer with the request
               </span>
             </label>
+          </div>
+
+          <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">Pay Now · external payment link</p>
+            <input
+              type="url"
+              value={paymentUrl}
+              onChange={(event) => setPaymentUrl(event.target.value.slice(0, 2000))}
+              placeholder="https://payment-provider.example/checkout"
+              className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-fm-lime/50"
+            />
+            <label className="mt-3 flex items-center gap-3 text-sm text-white/75">
+              <input type="checkbox" checked={paymentEnabled} onChange={(event) => setPaymentEnabled(event.target.checked)} className="h-4 w-4 accent-[#f4c400]" />
+              Enable Pay Now for new and applicable pending withdrawals
+            </label>
+            <p className="mt-2 text-[11px] leading-relaxed text-white/40">Only HTTPS links are accepted. This opens an external site; XEND does not automatically verify payment completion.</p>
           </div>
 
           <div className="mt-5">
