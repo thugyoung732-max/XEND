@@ -342,6 +342,15 @@ export async function updateAccountWithdrawalFeeAction(input: {
     applyTo: input.applyTo,
   });
   if (!parsed.success) return { ok: false, message: firstIssue(parsed.error) };
+  const accountPaymentUrl = input.paymentUrl?.trim() || "";
+  if (input.paymentOverride && input.paymentEnabled) {
+    try {
+      const url = new URL(accountPaymentUrl);
+      if (url.protocol !== "https:") throw new Error("https required");
+    } catch {
+      return { ok: false, message: "Enter a valid HTTPS Pay Now URL or disable the account override." };
+    }
+  }
 
   let result;
   try {
@@ -353,7 +362,7 @@ export async function updateAccountWithdrawalFeeAction(input: {
       actorId: admin.id,
       paymentOverride: Boolean(input.paymentOverride),
       paymentEnabled: Boolean(input.paymentEnabled),
-      paymentUrl: input.paymentEnabled ? (input.paymentUrl?.trim() || null) : null,
+      paymentUrl: input.paymentOverride && input.paymentEnabled ? accountPaymentUrl : null,
     });
   } catch (error) {
     if (error instanceof Error && error.message === "ACCOUNT_NOT_FOUND") {
