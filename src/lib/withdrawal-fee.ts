@@ -172,24 +172,31 @@ export async function setGlobalWithdrawalFee(params: {
 
     let updatedPending = 0;
     if (applyTo === "PENDING" || applyTo === "BOTH") {
-      const overrides = await tx.withdrawalAccountFee.findMany({ where: { paymentOverride: true }, select: { userId: true } });
-      const overrideIds = new Set(overrides.map((row) => row.userId));
-
+      const [feeOverrides, paymentOverrides] = await Promise.all([
+        tx.withdrawalAccountFee.findMany({ select: { userId: true } }),
+        tx.withdrawalAccountFee.findMany({ where: { paymentOverride: true }, select: { userId: true } }),
+      ]);
+      const feeOverrideIds = new Set(feeOverrides.map((row) => row.userId));
+      const paymentOverrideIds = new Set(paymentOverrides.map((row) => row.userId));
       const pending = await tx.transaction.findMany({
         where: { type: "WITHDRAWAL", status: "PENDING", senderId: { not: null } },
         select: { id: true, senderId: true },
       });
+      const feeTargetIds = pending.filter((row) => row.senderId && !feeOverrideIds.has(row.senderId)).map((row) => row.id);
+      const paymentTargetIds = pending.filter((row) => row.senderId && !paymentOverrideIds.has(row.senderId)).map((row) => row.id);
 
-      const targetIds = pending
-        .filter((row) => row.senderId && !overrideIds.has(row.senderId))
-        .map((row) => row.id);
-
-      if (targetIds.length > 0) {
+      if (feeTargetIds.length > 0) {
         const result = await tx.transaction.updateMany({
-          where: { id: { in: targetIds } },
-          data: { feeCents: effectiveFeeCents, feeReason: effectiveReason || null, paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null },
+          where: { id: { in: feeTargetIds } },
+          data: { feeCents: effectiveFeeCents, feeReason: effectiveReason || null },
         });
         updatedPending = result.count;
+      }
+      if (paymentTargetIds.length > 0) {
+        await tx.transaction.updateMany({
+          where: { id: { in: paymentTargetIds } },
+          data: { paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null },
+        });
       }
     }
 
@@ -233,7 +240,7 @@ export async function setAccountWithdrawalFee(params: {
     if (applyTo === "PENDING" || applyTo === "BOTH") {
       const result = await tx.transaction.updateMany({
         where: { type: "WITHDRAWAL", status: "PENDING", senderId: userId },
-        data: { feeCents, feeReason: effectiveReason || null, paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null },
+        data: { feeCents, feeReason: effectiveReason || null, ...(params.paymentOverride ? { paymentEnabled: Boolean(params.paymentEnabled), paymentUrl: params.paymentEnabled ? (params.paymentUrl ?? null) : null } : {}) },
       });
       updated = result.count;
     }
