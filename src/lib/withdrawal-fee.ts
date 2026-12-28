@@ -96,7 +96,7 @@ export async function getWithdrawalFeeSettings(): Promise<WithdrawalFeeSettingsV
 
 /** The fee `requestWithdrawal` will record for THIS customer (override → default). */
 export async function getPublicWithdrawalFee(userId: string): Promise<ResolvedWithdrawalFee> {
-  if (!userId) return { feeCents: 0, feeReason: "" };
+  if (!userId) return { feeCents: 0, feeReason: "", paymentEnabled: false, paymentUrl: null };
 
   const [settings, override] = await Promise.all([
     prisma.withdrawalFeeSettings.findUnique({ where: { id: "default" } }),
