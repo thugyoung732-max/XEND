@@ -1,8 +1,6 @@
 name: Import PAYSAFE foundation into XEND
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
