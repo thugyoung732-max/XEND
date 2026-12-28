@@ -22,7 +22,7 @@ export function AppExperience({ children }: { children: React.ReactNode }) {
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
     setStandalone(isStandalone);
     setIos(/iphone|ipad|ipod/i.test(window.navigator.userAgent));
-    if (!isStandalone && !sessionStorage.getItem("xend-splash-seen")) {
+    if (!sessionStorage.getItem("xend-splash-seen")) {
       setShowSplash(true);
       sessionStorage.setItem("xend-splash-seen", "1");
       const timer = window.setTimeout(() => setShowSplash(false), 1500);
